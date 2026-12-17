@@ -56,6 +56,12 @@ SRC = [
     ("vdd", "Vindija d.o.o.: Godišnje izvješće za 2025. (konsolidirano i pojedinačno), Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
     ("vdd24", "Vindija d.d.: Godišnje izvješće za 2024. (konsolidirano i pojedinačno), Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
     ("vdd23", "Vindija d.d.: Godišnje izvješće za 2023. (konsolidirano i pojedinačno), Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
+    ("cwvir", "CompanyWall: V i R 1898. d.o.o. (podaci Fine)", "https://www.companywall.hr/tvrtka/v-i-r-1898-doo/MM14ieHq"),
+    ("cwlaj", "CompanyWall Srbija: Vindija d.o.o. Lajkovac (podaci APR-a)", "https://www.companywall.rs/firma/privredno-drustvo-za-proizvodnju-i-trgovinu-vindija-doo-lajkovac/MMhKh0dR"),
+    ("cwfsh", "CompanyWall Srbija: FSH Unip+ d.o.o. Valjevo (podaci APR-a)", "https://www.companywall.rs/firma/fsh-unip--doo-valjevo/MMfWk1jY"),
+    ("cwvet", "CompanyWall Srbija: Veterinarska služba Vindija Vet d.o.o. Plandište (podaci APR-a)", "https://www.companywall.rs/firma/veterinarska-sluzba-vindija-vet-doo-plandiste/MMDjOX1Y"),
+    ("cwmk", "CompanyWall Makedonija: Vindija Internacional DOOEL Skopje", "https://www.companywall.com.mk/kompanija/%D0%B2%D0%B8%D0%BD%D0%B4%D0%B8%D1%98%D0%B0-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB-%D0%B5%D0%BA%D1%81%D0%BF%D0%BE%D1%80%D1%82-%D0%B8%D0%BC%D0%BF%D0%BE%D1%80%D1%82-%D0%B4%D0%BE%D0%BE%D0%B5%D0%BB-%D1%81%D0%BA%D0%BE%D0%BF%D1%98%D0%B5/MM3g7X0C"),
+    ("cwbrc", "CompanyWall BiH: Vindija d.o.o. Brčko distrikt", "https://www.companywall.ba/firma/vindija-doo-brcko-distrikt-bih/MMddc7R"),
     ("vdd21", "Vindija d.d.: Godišnji financijski izvještaji za 2021. s izvješćem revizora (Revidicon), u kunama, Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
     ("vdd22", "Vindija d.d.: Revizorsko izvješće za 2022. s konsolidiranim izvještajima, u kunama (revizor BDO Croatia), Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
 ]
@@ -333,13 +339,13 @@ ND = {
     "vindija": ("Vindija d.o.o.", f"Matično društvo grupe: mljekara, sirevi, sokovi i napici. 2025.: 519,98 M € prihoda, 18,05 M € neto dobiti, oko 1.300 zaposlenih. Treća u svojoj djelatnosti u Hrvatskoj po prihodu{r('fina')}."),
     "koka": ("Koka d.o.o.", f"Peradarska industrija (brend Cekin). 2025.: 247,28 M € prihoda, 17,92 M € dobiti, 1.595 zaposlenih. Deset farmi tovnih pilića, više od 70 kooperanata, tvornica stočne hrane Blagodar (200.000 t godišnje){r('koka','bloom')}."),
     "vindon": ("Vindon d.o.o.", f"Puretina, Slavonski Brod. 2025.: 38,13 M € ukupnih prihoda (+20 %) i gotovo 3 M € neto dobiti{r('vindon','danica26')}."),
-    "vir": ("ViR 1898 d.o.o.", f"Mesna industrija iz Rijeke. Financijski podaci nisu prikupljeni u ovoj verziji{r('odr')}."),
+    "vir": ("ViR 1898 d.o.o.", f"Mesna industrija iz Rijeke{r('odr')}. 2025.: 4,09 M € prihoda (2023.: 5,11 M €), 0,05 M € dobiti (2023.: 0,41 M €), 37 zaposlenih{r('cwvir')}."),
     "trg": ("Vindija trgovina d.o.o.", f"Vlastite prodavaonice. Prihod raste sporo (23,8 M € u 2025.), a od 2023. posluje s gubitkom od oko 0,8 M € godišnje{r('trg')}."),
     "sa": ("Vindija d.o.o. Sarajevo", f"Distribucija i maloprodaja u BiH od 2001. Prema registru vlasnici su Koka i Vindija, a konsolidirano izvješće navodi udio od 50 %{r('kons')}. 2025.: 74,2 M KM (oko 37,9 M €) prihoda i 2,37 M KM (1,21 M €) dobiti, 154 zaposlena{r('sa')}."),
-    "brcko": ("Vindija d.o.o. Brčko", f"Prema izvještaju o održivosti ne obavlja djelatnost{r('odr')}."),
-    "rs": ("Vindija d.o.o. Lajkovac", f"Tov brojlera, proizvodnja svježeg i smrznutog pilećeg mesa te prerađevina od piletine i puretine, s vlastitom distribucijom u Srbiji{r('kons')}. Najveći potrošač vode u grupi (556.334 m³ u 2024.){r('odr')}. Jedini je član društva Vindija Vet."),
-    "rs2": ("Vindija Vet i FSH Unip+", f"Vindija Vet (Plandište) pruža veterinarske usluge Lajkovcu. FSH Unip+ (Valjevo, udio 99,36 %) otkupljuje žitarice i proizvodi krmne smjese{r('kons')}."),
-    "mk": ("Vindija Internacional Skopje", f"Uvoz i distribucija u Sjevernoj Makedoniji{r('odr')}."),
+    "brcko": ("Vindija d.o.o. Brčko", f"Prema izvještaju o održivosti ne obavlja djelatnost{r('odr')}. Nema prihoda; troškovi su oko 13.000 KM godišnje, a kapital 8,2 M KM (vlasništvo nad imovinom){r('cwbrc')}."),
+    "rs": ("Vindija d.o.o. Lajkovac", f"Tov brojlera, proizvodnja svježeg i smrznutog pilećeg mesa te prerađevina od piletine i puretine, s vlastitom distribucijom u Srbiji{r('kons')}. Najveći potrošač vode u grupi (556.334 m³ u 2024.){r('odr')}. Jedini je član društva Vindija Vet. 2025.: 5.704 M RSD (oko 48,7 M €) prihoda, 321 M RSD (oko 2,7 M €) dobiti, 458 zaposlenih{r('cwlaj')}."),
+    "rs2": ("Vindija Vet i FSH Unip+", f"Vindija Vet (Plandište) pruža veterinarske usluge Lajkovcu. FSH Unip+ (Valjevo, udio 99,36 %) otkupljuje žitarice i proizvodi krmne smjese{r('kons')}. 2025.: FSH Unip+ 1.133 M RSD (oko 9,7 M €) prihoda i 8,4 M RSD (0,07 M €) dobiti, 39 zaposlenih{r('cwfsh')}; Vindija Vet 32,6 M RSD (0,28 M €) prihoda i 1,2 M RSD (0,01 M €) dobiti, 3 zaposlena{r('cwvet')}."),
+    "mk": ("Vindija Internacional Skopje", f"Uvoz i distribucija u Sjevernoj Makedoniji{r('odr')}. 2025.: 685,7 M MKD (oko 11,1 M €) prihoda i 24,4 M MKD (0,40 M €) dobiti, 25 do 30 zaposlenih{r('cwmk')}."),
 }
 panel = '<div class="nodepanel"><p class="hint">Kliknite društvo u stablu za detalje.</p>' + "".join(
     f'<div class="nd" data-for="{k}" hidden><h4>{t}</h4><p>{d}</p></div>' for k, (t, d) in ND.items()) + "</div>"
@@ -360,14 +366,21 @@ if SHOW_VLASNISTVO:
               + stack_rows(own_rows, own_cats)
               + '<p class="note">Za 2022. kćeri su prikazane zajedno (2 × 11,97 %). U lipnju 2024. ostatak do 100 % (jedna dionica Nenada Drka) je zanemariv. Od 3. 6. 2025. Vindija je d.o.o. s jedinim članom Vindija Grupom.</p>'))
 
+RSD, MKD = 117.1, 61.5  # približni prosječni tečajevi 2025. (€)
 g.append(card("g-velicina", "Veličina društava (ukupni prihodi 2025.)",
-              hbars([("Vindija d.o.o.", "mljekara, sokovi", 519.98), ("Koka d.o.o.", "piletina", 247.28), ("Vindon d.o.o.", "puretina", 38.13),
-                     ("Vindija Sarajevo", "distribucija BiH", SA["prihod"][2]), ("Vindija trgovina", "maloprodaja", 23.83)], "M €")
-              + f'<p class="note">Iznosi iz pojedinačnih izvješća{r("crobiz","koka","vindon","sa","trg")}; zbroj nije prihod grupe jer uključuje prodaju između društava. Sarajevo preračunato po tečaju 1,95583 KM/€.</p>', "s7"))
+              hbars([("Vindija d.o.o.", "mljekara, sokovi", 519.98), ("Koka d.o.o.", "piletina", 247.28), ("Vindija Lajkovac", "piletina, Srbija", 5704.067 / RSD),
+                     ("Vindon d.o.o.", "puretina", 38.13), ("Vindija Sarajevo", "distribucija BiH", SA["prihod"][2]), ("Vindija trgovina", "maloprodaja", 23.83),
+                     ("Vindija Internacional", "distribucija, Skopje", 685.685 / MKD), ("Vindija Grupa d.o.o.", "holding, dividende", 10.33),
+                     ("FSH Unip+", "krmne smjese, Srbija", 1133.008 / RSD), ("ViR 1898 d.o.o.", "mesna industrija, Rijeka", 4.09),
+                     ("Vindija Vet", "veterina, Srbija", 32.62 / RSD), ("Vindija Brčko", "ne posluje", 0.0)], "M €")
+              + f'<p class="note">Iznosi iz pojedinačnih izvješća{r("crobiz","koka","vindon","sa","trg","holding","cwlaj","cwmk","cwfsh","cwvir","cwvet","cwbrc")}; zbroj nije prihod grupe jer uključuje prodaju između društava. Preračun po tečaju 1,95583 KM/€ te približnim prosječnim tečajevima za 2025. od 117,1 RSD/€ i 61,5 MKD/€. Prihod holdinga čine dividende Vindije.</p>', "s7"))
 g.append(card("g-dobit", "Neto dobit društava 2025.",
-              hbars([("Vindija d.o.o.", "", 18.05), ("Koka d.o.o.", "", 17.92), ("Vindon d.o.o.", "približno", 3.0), ("Vindija Sarajevo", "", SA["dobit"][2]), ("Vindija trgovina", "gubitak", -0.83)], "M €")
-              + f'<p class="note">Koka je u 2025. zaradila gotovo jednako kao Vindija, uz upola manji prihod{r("koka","fina","danica26","sa","trg")}.</p>', "s5"))
-g.append(sources_card("grupa", {"kons", "holding", "odr", "sa", "lider22", "forbes24", "danica6", "danica9", "danica25", "finag", "fina", "koka", "bloom", "vindon", "danica26", "trg", "crobiz"}))
+              hbars([("Vindija d.o.o.", "", 18.05), ("Koka d.o.o.", "", 17.92), ("Vindija Grupa d.o.o.", "holding, iz dividendi", 10.15), ("Vindon d.o.o.", "približno", 3.0),
+                     ("Vindija Lajkovac", "", 321.246 / RSD), ("Vindija Sarajevo", "", SA["dobit"][2]), ("Vindija Internacional", "", 24.389 / MKD),
+                     ("FSH Unip+", "", 8.426 / RSD), ("ViR 1898 d.o.o.", "", 0.047), ("Vindija Vet", "", 1.23 / RSD),
+                     ("Vindija Brčko", "gubitak", -0.013 / 1.95583), ("Vindija trgovina", "gubitak", -0.83)], "M €", d=2)
+              + f'<p class="note">Koka je u 2025. zaradila gotovo jednako kao Vindija, uz upola manji prihod{r("koka","fina","danica26","sa","trg")}. Dobit holdinga potječe od dividende Vindije, pa se u konsolidaciji isključuje{r("holding")}. Srpska društva zajedno su zaradila oko 2,8 M €{r("cwlaj","cwfsh","cwvet")}.</p>', "s5"))
+g.append(sources_card("grupa", {"kons", "holding", "odr", "sa", "lider22", "forbes24", "danica6", "danica9", "danica25", "finag", "fina", "koka", "bloom", "vindon", "danica26", "trg", "crobiz", "cwvir", "cwlaj", "cwfsh", "cwvet", "cwmk", "cwbrc"}))
 
 # ---------------------------------------------------------------- stranica: Djelatnosti
 
@@ -668,9 +681,8 @@ zk.append(card("r-nedostaje", "Što još nedostaje",
                '<ol class="miss">' + "".join(f"<li>{x}</li>" for x in [
                    "Konsolidirana izvješća holdinga Vindija Grupe za godine prije 2024. (za Vindiju d.d. niz 2021.–2025. je na stranici Financije).",
                    "Pojedinačni puni GFI Vindije d.o.o.: struktura rashoda i zalihe matice.",
-                   "Izvješća srpskih društava iz APR-a (Vindija Lajkovac, Vindija Vet, FSH Unip+).",
-                   "ViR 1898 d.o.o. i Vindija Internacional Skopje.",
-                   "Količine otkupljenog mlijeka i proizvodnje mesa po godinama.",
+                   "Puni izvještaji srpskih društava iz APR-a i društva u Skopju (na stranici su sažeci s CompanyWalla).",
+                                      "Količine otkupljenog mlijeka i proizvodnje mesa po godinama.",
                ]) + "</ol>"))
 zk.append(sources_card("zakljucci", {"vdd", "crobiz", "cw", "koka", "odr", "bloom", "kons"}))
 
