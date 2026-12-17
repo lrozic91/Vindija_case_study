@@ -50,6 +50,9 @@ SRC = [
     ("bloom", "Bloomberg Adria, 24. 9. 2024.: Koka ulaže 20 milijuna eura u valionicu", "https://hr.bloombergadria.com/biznis/kompanije/67015/vindija-grupa-i-koka-ulazu-20-milijuna-eura-u-najmoderniju-valionicu-u-ovom-dijelu-europe/news"),
     ("valionica", "Zvornik danas, 16. 9. 2026.: Koka uložila 20 miliona eura u novi pogon", "https://www.zvornikdanas.com/2026/09/koka-ulozila-20-miliona-eura-u-novi-pogon-radice-u-njemu-samo-39-ljudi/"),
     ("pivac", "Danica.hr, 2. 6. 2024.: Pivci najveća prehrambena grupa u RH", "https://danica.hr/pivci-su-najveca-prehrambena-grupa-u-rh-pretekli-vindiju-i-podravku/"),
+    ("kons", "Vindija Grupa d.o.o.: Godišnje konsolidirano izvješće za 2025. (revizor BDO Croatia), Fina RGFI javna objava", "https://rgfi.fina.hr/JavnaObjava-web/"),
+    ("holding", "Vindija Grupa d.o.o.: Bilješke uz financijske izvještaje 2025. (pojedinačno), Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
+    ("odluka", "Vindija d.o.o.: Odluka o upotrebi dobiti za 2025., Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
 ]
 SRC_NUM = {k: i + 1 for i, (k, _, _) in enumerate(SRC)}
 
@@ -89,6 +92,23 @@ T = {  # VINDIJA trgovina d.o.o.
 VD = {"prihod": [31.25, 35.00, 36.51, 31.81, 38.13]}  # VINDON d.o.o., ukupni prihodi
 KM = 1.95583
 SA = {"yrs": [2023, 2024, 2025], "prihod": [68.113 / KM, 69.559 / KM, 74.203 / KM], "dobit": [2.470 / KM, 2.962 / KM, 2.368 / KM]}
+
+# konsolidirano, Vindija Grupa d.o.o., tisuće € -> M €
+C = {
+    "ukupni": (555.257, 580.042), "poslovni": (554.169, 578.612), "prodaja": (528.924, 562.234), "ostali": (25.245, 16.378),
+    "rashodi": (501.398, 533.681), "materijal": (382.123, 383.968), "osoblje": (74.051, 86.457), "amort": (19.623, 22.254),
+    "ostalo_tr": (24.082 - 0.034, 42.590 - 3.030),
+    "dpp": (53.859, 46.361), "porez": (9.705, 8.827), "dobit": (44.154, 37.534),
+    "ebitda": (73.879, 68.626), "ebitda_n": (65.5, 80.0),
+    "dug_imov": (156.547, 169.020), "zalihe": (62.868, 67.682), "potr_kupci": (63.656, 70.117), "fin_kr": (11.871, 31.332), "novac": (49.200, 35.334),
+    "kr_imov": (196.339, 213.764), "aktiva": (352.885, 382.784),
+    "kapital": (175.848, 212.095), "krediti": (76.951, 64.684), "dobavljaci": (63.337, 58.925), "dug_obv": (67.975, 55.403), "kr_obv": (105.884, 110.527), "rezerv": (3.177, 4.759),
+    "ocf": (60.296, 51.255), "capex": (27.342, 34.410), "div": (7.059, 0.0), "zap": (4240, 4320),
+    "neto_dug": (21.566, 25.634),
+    "pr_tuz": (269.309, 275.320), "pr_ino": (55.488, 58.067), "roba_tuz": (199.378, 222.856), "roba_ino": (4.750, 5.991),
+}
+c_roe = C["dobit"][1] / ((C["kapital"][0] + C["kapital"][1]) / 2) * 100
+c_exp = [(C["pr_ino"][i] + C["roba_ino"][i]) / C["prodaja"][i] * 100 for i in (0, 1)]
 
 # izvedeni pokazatelji 2025.
 pre_tax = [B["aktiva"][0] * 0 + 473.51 - 448.11, 492.00 - 456.31, 519.98 - 498.00]
@@ -184,8 +204,8 @@ def stack_rows(rows, cats):
             if v <= 0:
                 continue
             w = v / tot * 100
-            txt = pct(v, 1 if v < 10 else 0) if w > 7 else ""
-            out.append(f'<i style="width:{w:.2f}%;background:var({col})" title="{esc(lab)} · {esc(name)}: {pct(v, 2)}">{txt}</i>')
+            txt = pct(w, 1 if w < 10 else 0) if w > 7 else ""
+            out.append(f'<i style="width:{w:.2f}%;background:var({col})" title="{esc(lab)} · {esc(name)}: {pct(w, 2)}">{txt}</i>')
         out.append('</div></div>')
     out.append('</div>')
     return "".join(out)
@@ -230,14 +250,14 @@ def sources_card(pid, keys):
 
 o_nama = []
 o_nama.append(f'''<section class="card s12" id="o-pregled"><div class="hero"><div><div class="eyebrow">Case study</div><h1>Vindija</h1><div class="lead">
-<p>Vindija je hrvatska prehrambena kompanija iz Varaždina, poznata po mlijeku i mliječnim proizvodima, sokovima te, preko društava Koka i Vindon, po piletini i puretini. Počela je 1959. kao gradska mljekara s petnaestak zaposlenih{r("wiki")}. Danas grupa ima 10 društava, više od 4.200 zaposlenih, više od 1.400 proizvoda i prodaje u 19 zemalja EU i CEFTA-e{r("grupa", "odr")}.</p>
+<p>Vindija je hrvatska prehrambena kompanija iz Varaždina, poznata po mlijeku i mliječnim proizvodima, sokovima te, preko društava Koka i Vindon, po piletini i puretini. Počela je 1959. kao gradska mljekara s petnaestak zaposlenih{r("wiki")}. Danas grupa ima 12 društava (holding, Vindija i 10 ovisnih), 4.320 zaposlenih, 580 M € konsolidiranih prihoda, više od 1.400 proizvoda i prodaje u 19 zemalja EU i CEFTA-e{r("grupa", "odr", "kons")}.</p>
 <p>Matično društvo je Prehrambena industrija Vindija d.o.o. (do lipnja 2025. dioničko društvo). Od 2025. u cijelosti je u vlasništvu holdinga Vindija Grupa d.o.o., kojim upravljaju kćeri osnivača Dragutina Drka{r("odr", "fina", "finag")}.</p>
-<p class="note">Financijski podaci na ovoj stranici odnose se na pojedinačna (nekonsolidirana) izvješća društava iz javnih registara. Konsolidirano izvješće grupe nije javno dostupno.</p></div></div>
+<p class="note">Konsolidirani podaci grupe za 2024. i 2025. preuzeti su iz revidiranog godišnjeg izvješća Vindija Grupe d.o.o. (Fina RGFI). Ostali podaci su iz pojedinačnih izvješća društava.</p></div></div>
 <div class="art" aria-hidden="true">{"".join('<i class="%s"></i>' % c for c in "e e e e y e e e e l y y e e l _ _ l e l _ _ _ o l _ _ _ _ _".split()).replace(' class="_"', '')}</div></div></section>''')
 o_nama.append(kpi("Prihod Vindije 2025.", f"{f(519.98,0)} M €", f"+{f((519.98/492-1)*100,1)} % u odnosu na 2024.{r('crobiz','fina')}"))
 o_nama.append(kpi("Neto dobit 2025.", f"{f(18.05,1)} M €", f"neto marža {pct(nm25)}{r('fina')}"))
-o_nama.append(kpi("Zaposleni u grupi", "4.240", f"31. 12. 2024., u Vindiji oko 1.300{r('odr','danica26')}"))
-o_nama.append(kpi("Grupa ukupno 2025.", "> 800 M €", f"poslovni prihodi svih društava{r('danica26')}"))
+o_nama.append(kpi("Zaposleni u grupi", "4.320", f"31. 12. 2025., u Vindiji oko 1.300{r('kons','danica26')}"))
+o_nama.append(kpi("Grupa konsolidirano 2025.", "580 M €", f"ukupni prihodi, dobit 37,5 M €{r('kons')}"))
 
 TL = [
     ("1959.", "Osnovana mljekara", "Gradska mljekara u Varaždinu počinje s oko 15 zaposlenih, za opskrbu grada svježim mlijekom.", "k", "wiki"),
@@ -251,7 +271,7 @@ TL = [
     ("2021.", "Smrt osnivača", "Umire Dragutin Drk, vlasnik 95,74 % dionica. Kćeri Tamara Drk-Vojnović i Dubravka Drk-Mravlinčić ulaze u upravu.", "m", "lider22"),
     ("2024.", "Okrupnjavanje vlasništva", "Osnovan holding Vindija Grupa d.o.o., koji preuzima 97,37 % dionica.", "k", "danica9"),
     ("2025.", "Prijenos dionica i d.o.o.", "Dionice manjinskih dioničara prenesene su na glavnog dioničara (5.287,78 € po dionici), a 3. 6. 2025. Vindija postaje d.o.o.", "k", "danica25"),
-    ("2026.", "Nova valionica Koke", "Koka pušta u rad valionicu vrijednu 20 M € kapaciteta 45 milijuna pilića godišnje.", "", "valionica"),
+    ("2025.", "Nova valionica Koke", "Koka dovršava valionicu vrijednu više od 19 M € kapaciteta 45 milijuna pilića godišnje. Gradnja od srpnja 2024. do lipnja 2025., puni rad od kolovoza 2025.", "", "kons"),
 ]
 tl = '<ol class="tl">' + "".join(
     f'<li class="{c}"><span class="yr">{y}</span><span class="dot"></span><div><h3>{h}</h3><p>{t}{r(*s) if isinstance(s, tuple) else r(s)}</p></div></li>' for y, h, t, c, s in TL) + "</ol>"
@@ -285,7 +305,7 @@ people = '<div class="people">' + "".join(
     f'<div class="person"><span class="av" style="background:{c}">{i}</span><div><b>{n}</b><span>{d}</span></div></div>' for i, n, d, c in ppl) + "</div>"
 o_nama.append(card("o-vlasnici", "Vlasnici", vl, "s6"))
 o_nama.append(card("o-ljudi", "Ljudi na čelu", people + f'<p class="note">Izvori: registarski podaci{r("crobiz","koka","finag","vindon")}; Saša Vojnović i Alan Mravlinčić članovi su uprave Vindija Grupe i nadzornih odbora društava.</p>', "s6"))
-o_nama.append(sources_card("o-nama", {"wiki", "grupa", "odr", "fina", "finag", "crobiz", "danica26", "lider22", "forbes24", "danica6", "danica9", "danica25", "valionica", "koka", "bloom", "trg", "vindon"}))
+o_nama.append(sources_card("o-nama", {"kons", "wiki", "grupa", "odr", "fina", "finag", "crobiz", "danica26", "lider22", "forbes24", "danica6", "danica9", "danica25", "valionica", "koka", "bloom", "trg", "vindon"}))
 
 # ---------------------------------------------------------------- stranica: Grupa
 
@@ -298,22 +318,22 @@ tree = '''<div class="treewrap"><div class="tree"><ul><li><button type="button" 
 <li><button type="button" class="n hos" data-node="vindon"><b>VINDON d.o.o.</b><span>puretina · 38 M €</span></button></li>
 <li><button type="button" class="n srv" data-node="vir"><b>ViR 1898 d.o.o.</b><span>mesna industrija, Rijeka</span></button></li>
 <li><button type="button" class="n re" data-node="trg"><b>VINDIJA trgovina</b><span>maloprodaja · 24 M €</span></button></li>
-<li class="nstack"><button type="button" class="n re" data-node="sa"><b>Vindija Sarajevo</b><span>BiH · 38 M €</span></button><button type="button" class="n re off" data-node="brcko"><b>Vindija Brčko</b><span>ne posluje</span></button></li>
-<li class="nstack"><button type="button" class="n ret" data-node="rs"><b>Vindija Lajkovac</b><span>Srbija · mljekara</span></button><button type="button" class="n srv" data-node="rs2"><b>Vindija Vet, FSH Unip+</b><span>Srbija</span></button></li>
+<li class="nstack"><button type="button" class="n re" data-node="sa"><b>Vindija Sarajevo</b><span>BiH · 50 % · 38 M €</span></button><button type="button" class="n re off" data-node="brcko"><b>Vindija Brčko</b><span>ne posluje</span></button></li>
+<li class="nstack"><button type="button" class="n ret" data-node="rs"><b>Vindija Lajkovac</b><span>Srbija · piletina</span></button><button type="button" class="n srv" data-node="rs2"><b>Vindija Vet, FSH Unip+</b><span>Srbija</span></button></li>
 <li><button type="button" class="n re" data-node="mk"><b>Vindija Internacional</b><span>Skopje, S. Makedonija</span></button></li>
 </ul></li></ul></li></ul></li></ul></div></div>'''
 ND = {
     "sestre": ("Vlasnice", f"Tamara Drk-Vojnović i Dubravka Drk-Mravlinčić osnovale su 2024. Vindija Grupu d.o.o. i preko nje drže Vindiju. Obje su članice uprave holdinga, zajedno sa suprugima Sašom Vojnovićem i Alanom Mravlinčićem{r('danica9','finag')}."),
-    "holding": ("Vindija Grupa d.o.o.", f"OIB 77350538156, Međimurska 6, Varaždin. Temeljni kapital 343,2 M €. Nema zaposlenih. U 2025. imala je 10,46 M € prihoda i 10,15 M € neto dobiti, što po strukturi odgovara prihodu od dividende ovisnog društva{r('finag')}."),
+    "holding": ("Vindija Grupa d.o.o.", f"OIB 77350538156, Međimurska 6, Varaždin. Temeljni kapital 343,2 M € unesen je 25. 7. 2024. kao udjeli u Vindiji. Nema zaposlenih. U 2025. primila je 10,33 M € dividende od Vindije i ostvarila 10,15 M € dobiti. Na kraju 2025. ima 4,95 M € bankovnog kredita, 2,6 M € depozita i 6,13 M € potraživanja za zajmove dane vlasnicama{r('holding','finag')}."),
     "vindija": ("Vindija d.o.o.", f"Matično društvo grupe: mljekara, sirevi, sokovi i napici. 2025.: 519,98 M € prihoda, 18,05 M € neto dobiti, oko 1.300 zaposlenih. Treća u svojoj djelatnosti u Hrvatskoj po prihodu{r('fina')}."),
     "koka": ("Koka d.o.o.", f"Peradarska industrija (brend Cekin). 2025.: 247,28 M € prihoda, 17,92 M € dobiti, 1.595 zaposlenih. Deset farmi tovnih pilića, više od 70 kooperanata, tvornica stočne hrane Blagodar (200.000 t godišnje){r('koka','bloom')}."),
     "vindon": ("Vindon d.o.o.", f"Puretina, Slavonski Brod. 2025.: 38,13 M € ukupnih prihoda (+20 %) i gotovo 3 M € neto dobiti{r('vindon','danica26')}."),
     "vir": ("ViR 1898 d.o.o.", f"Mesna industrija iz Rijeke. Financijski podaci nisu prikupljeni u ovoj verziji{r('odr')}."),
     "trg": ("Vindija trgovina d.o.o.", f"Vlastite prodavaonice. Prihod raste sporo (23,8 M € u 2025.), a od 2023. posluje s gubitkom od oko 0,8 M € godišnje{r('trg')}."),
-    "sa": ("Vindija d.o.o. Sarajevo", f"Distribucija u BiH od 2001. Vlasnici Koka i Vindija. 2025.: 74,2 M KM (oko 37,9 M €) prihoda i 2,37 M KM (1,21 M €) dobiti, 154 zaposlena{r('sa')}."),
+    "sa": ("Vindija d.o.o. Sarajevo", f"Distribucija i maloprodaja u BiH od 2001. Prema registru vlasnici su Koka i Vindija, a konsolidirano izvješće navodi udio od 50 %{r('kons')}. 2025.: 74,2 M KM (oko 37,9 M €) prihoda i 2,37 M KM (1,21 M €) dobiti, 154 zaposlena{r('sa')}."),
     "brcko": ("Vindija d.o.o. Brčko", f"Prema izvještaju o održivosti ne obavlja djelatnost{r('odr')}."),
-    "rs": ("Vindija d.o.o. Lajkovac", f"Proizvodna lokacija u Srbiji. Najveći potrošač vode u grupi (556.334 m³ u 2024.), što upućuje na veliku proizvodnju{r('odr')}. Financijski podaci (APR) nisu prikupljeni u ovoj verziji."),
-    "rs2": ("Vindija Vet i FSH Unip+", f"Društva u Plandištu i Valjevu (Srbija){r('odr')}."),
+    "rs": ("Vindija d.o.o. Lajkovac", f"Tov brojlera, proizvodnja svježeg i smrznutog pilećeg mesa te prerađevina od piletine i puretine, s vlastitom distribucijom u Srbiji{r('kons')}. Najveći potrošač vode u grupi (556.334 m³ u 2024.){r('odr')}. Jedini je član društva Vindija Vet."),
+    "rs2": ("Vindija Vet i FSH Unip+", f"Vindija Vet (Plandište) pruža veterinarske usluge Lajkovcu. FSH Unip+ (Valjevo, udio 99,36 %) otkupljuje žitarice i proizvodi krmne smjese{r('kons')}."),
     "mk": ("Vindija Internacional Skopje", f"Uvoz i distribucija u Sjevernoj Makedoniji{r('odr')}."),
 }
 panel = '<div class="nodepanel"><p class="hint">Kliknite društvo u stablu za detalje.</p>' + "".join(
@@ -340,7 +360,7 @@ g.append(card("g-velicina", "Veličina društava (ukupni prihodi 2025.)",
 g.append(card("g-dobit", "Neto dobit društava 2025.",
               hbars([("Vindija d.o.o.", "", 18.05), ("Koka d.o.o.", "", 17.92), ("Vindon d.o.o.", "približno", 3.0), ("Vindija Sarajevo", "", SA["dobit"][2]), ("Vindija trgovina", "gubitak", -0.83)], "M €")
               + f'<p class="note">Koka je u 2025. zaradila gotovo jednako kao Vindija, uz upola manji prihod{r("koka","fina","danica26","sa","trg")}.</p>', "s5"))
-g.append(sources_card("grupa", {"odr", "sa", "lider22", "forbes24", "danica6", "danica9", "danica25", "finag", "fina", "koka", "bloom", "vindon", "danica26", "trg", "crobiz"}))
+g.append(sources_card("grupa", {"kons", "holding", "odr", "sa", "lider22", "forbes24", "danica6", "danica9", "danica25", "finag", "fina", "koka", "bloom", "vindon", "danica26", "trg", "crobiz"}))
 
 # ---------------------------------------------------------------- stranica: Djelatnosti
 
@@ -351,18 +371,25 @@ dj.append(card("d-asortiman", "Asortiman i brendovi",
                + '<div class="chips">' + "".join(f'<span class="chip">{esc(b)}</span>' for b in brands) + "</div>"
                + ul(["Mlijeko i mliječni proizvodi, proteinski i proizvodi bez laktoze", "Sirevi", "Biljni napici", "Sokovi, ledeni čajevi i kava, energetska i funkcionalna pića", "Dječji program", "Piletina (Cekin) i puretina (Vindon)"]), "s7"))
 dj.append(card("d-mreza", "Tržišta i prodaja",
-               ul([f"Prodaja u 19 zemalja EU i CEFTA-e{r('odr')}",
+               p(f"Grupa je u 2025. prodala proizvoda i robe za 562,2 M € (+6,3 %). Oko {pct(c_exp[1],0)} prodaje ostvaruje se u inozemstvu{r('kons')}. Vindija d.o.o. prodaje i proizvode ostalih društava grupe: njezina prodaja od 506,0 M € sastoji se od 49,3 % mliječnog, 40,6 % mesnog asortimana, 4,3 % sokova i napitaka te 5,9 % ostalog{r('kons')}.")
+               + stack_rows([("Vindija d.o.o., prodaja 2025.", [49.3, 40.6, 4.3, 5.9])], [("Mliječni", "--c1"), ("Mesni", "--c2"), ("Sokovi i napitci", "--c3"), ("Pekarski i ostalo", "--c4")])
+               + ul([f"Prodaja u 19 zemalja EU i CEFTA-e; u regiji rastu deseri te svježa i smrznuta piletina i puretina{r('odr','kons')}",
+                   f"Prema NielsenIQ podacima 'z bregov vodi u mlijeku i proteinskim mliječnim proizvodima, Cekin u bijelom mesu, a Vindon u puretini{r('kons')}",
+                   f"53 nova proizvoda u 2025.: 32 mliječna, 12 mesnih i 9 sokova i napitaka{r('kons')}",
                    f"Koka izvozi na 13 stranih tržišta i posluje na više od 30 lokacija{r('valionica')}",
                    f"Vlastite distribucijske tvrtke u BiH (Sarajevo), Srbiji i Sjevernoj Makedoniji{r('odr')}",
                    f"Vlastita maloprodaja preko Vindija trgovine (225 zaposlenih u 2025.){r('trg')}",
                    f"Više od 1.000 poslovnih partnera i dobavljača{r('grupa')}"]), "s5"))
 dj.append(card("d-proizvodnja", "Otkup i proizvodnja",
                p(f"Vindija je drugi najveći otkupljivač kravljeg mlijeka u Hrvatskoj i najveći otkupljivač kozjeg i ovčjeg. U 2024. zaustavljen je višegodišnji pad otkupa mlijeka{r('odr')}. Više od 40 % otkupljenog mlijeka dolazi s farmi koje imaju bioplinska postrojenja{r('odr')}.",
-                 f"Koka ima deset farmi tovnih pilića i više od 70 kooperanata, vlastitu tvornicu stočne hrane Blagodar (200.000 t godišnje), veterinarsku ambulantu i laboratorij{r('bloom')}. Nova valionica u Varaždinu (20 M €, vlastita sredstva) ima kapacitet 45 milijuna jednodnevnih pilića godišnje, sortira do 30.000 jaja na sat i zapošljava 39 ljudi{r('valionica')}. Stara valionica proizvela je kroz desetljeća oko 1,5 milijardi pilića{r('valionica')}."), "s7"))
+                 f"Koka ima deset farmi tovnih pilića i više od 70 kooperanata, vlastitu tvornicu stočne hrane Blagodar (200.000 t godišnje), veterinarsku ambulantu i laboratorij{r('bloom')}. Nova valionica u Varaždinu (više od 19 M €, vlastita sredstva, u punom radu od kolovoza 2025.){r('kons')} ima kapacitet 45 milijuna jednodnevnih pilića godišnje, sortira do 30.000 jaja na sat i zapošljava 39 ljudi{r('valionica')}. Stara valionica proizvela je kroz desetljeća oko 1,5 milijardi pilića{r('valionica')}."), "s7"))
 dj.append(card("d-ulaganja", "Ulaganja",
                table(["Ulaganje", "Iznos"], [
+                   [f"Sva društva grupe, 2025. (novčani izdaci){r('kons')}", "34,4 M €"],
                    [f"Sva društva grupe, 2024.{r('odr')}", "27,3 M €"],
-                   [f"Valionica Koke, 2025.–2026.{r('valionica')}", "20 M €"],
+                   [f"Valionica Koke, 7/2024.–8/2025.{r('kons')}", "> 19 M €"],
+                   [f"Vindija, nova aseptična PET linija (pokrenuto 2025.){r('kons')}", "15,3 M €"],
+                   [f"Vindija, Tetra Pak Prisma linija (2025.){r('kons')}", "2,4 M €"],
                    [f"Koka, linija za panirani program{r('valionica')}", "6,5 M €"],
                    [f"Koka, linija za mljeveno meso, ćevape i pljeskavice{r('valionica')}", "1,2 M €"],
                    [f"Koka, ulaganja 2022.–2024.{r('bloom')}", "oko 20 M €"],
@@ -374,7 +401,7 @@ dj.append(card("d-okolis", "Okoliš i energija (2024.)",
                f'<div><b>700 kW</b><span>solarna elektrana Vindije u Varaždinu{r("odr")}</span></div>'
                f'<div><b>100 %</b><span>obnovljiva struja za Vindiju i ViR (HEP Zelen){r("odr")}</span></div></div>'
                + p(f"Najveći dio emisija Vindije je u opsegu 3, u kupljenim sirovinama (oko 260.662 t CO₂e), dakle prije svega u mlijeku s farmi{r('odr')}. Potrošnja vode najveća je u mljekari u Lajkovcu (556.334 m³) i u Varaždinu (417.830 m³){r('odr')}.")))
-dj.append(sources_card("djelatnosti", {"grupa", "odr", "valionica", "trg", "bloom"}))
+dj.append(sources_card("djelatnosti", {"grupa", "odr", "valionica", "trg", "bloom", "kons"}))
 
 # ---------------------------------------------------------------- stranica: Financije
 
@@ -392,7 +419,7 @@ fi.append(card("f-pregled", "Vindija d.o.o.: prihod i dobit 2021.–2025.",
                    ["Neto marža"] + [pct(d / pr * 100) for d, pr in zip(V["dobit"], V["prihod"])],
                    ["Ukupna aktiva"] + [f(v) for v in V["aktiva"]],
                ])
-               + f'<p class="note">Za neto dobit 2025. izvori se razlikuju: Fina i CompanyWall navode 18,05 M €{r("fina","cw")}, a Crobiz i Danica oko 17,0 M €{r("crobiz","danica26")}. Na stranici se koristi Finin podatak. Ukupna aktiva 2025.: CompanyWall 269,4 M €, Crobiz 286,5 M €.</p>'))
+               + f'<p class="note">Neto dobit 2025. od 18,05 M € potvrđena je Odlukom o upotrebi dobiti{r("odluka")}; Crobiz i Danica navode oko 17,0 M €{r("crobiz","danica26")}. Ukupna aktiva 2025.: CompanyWall 269,4 M €, Crobiz 286,5 M €.</p>'))
 
 fi.append(kpi("Prosječni rast prihoda", pct(cagr), "godišnje, 2021.–2025."))
 fi.append(kpi("EBITDA 2025.", "27,4 M €", f"EBITDA marža {pct(27.40/519.98*100)}{r('fina')}"))
@@ -446,7 +473,66 @@ fi.append(card("f-koka", "Koka d.o.o.: rast peradarskog dijela",
                + bar_chart([f"{y}." for y in YRS], K["dobit"], "M €", "Neto dobit Koke, M €", d=1, color_cls="bar alt")
                + '<figcaption class="note">Koka, neto dobit, M €</figcaption></figure></div>'))
 
-fi.append(card("f-grupa", "Grupa u brojkama",
+def yoy(a, b):
+    return ("+" if b >= a else "") + pct((b / a - 1) * 100)
+
+fi.append(card("f-konsolidirano", "Grupa Vindija konsolidirano: 2024. i 2025.",
+               p(f"Revidirano konsolidirano izvješće Vindija Grupe d.o.o. (holding, Vindija i ovisna društva) prvi put daje brojke cijele grupe. Revizor BDO Croatia izrazio je nemodificirano mišljenje{r('kons')}. Grupa je u 2025. ostvarila 580,0 M € ukupnih prihoda (+4,5 %) i 37,5 M € neto dobiti (−15,0 %){r('kons')}.",
+                 f"Pad dobiti uglavnom je posljedica jednokratnih rashoda od 11,3 M €. Najveća stavka su kazne, penali i štete od 9,4 M € (2024.: 0,02 M €), a porezi i naknade koji ne ovise o rezultatu porasli su s 0,5 na 5,3 M €{r('kons')}. Bez tih stavki uprava iskazuje normaliziranu EBITDA od 80,0 M € (2024.: 65,5 M €){r('kons')}. Izvješće ne opisuje pojedinačno o kojim se kaznama radi.")
+               + table(["M €", "2024.", "2025.", "Promjena"], [
+                   ["Ukupni prihodi", f(C["ukupni"][0]), f(C["ukupni"][1]), yoy(*C["ukupni"])],
+                   ("__cls", "sub", ["od toga prihodi od prodaje", f(C["prodaja"][0]), f(C["prodaja"][1]), yoy(*C["prodaja"])]),
+                   ("__cls", "sub", ["ostali poslovni prihodi", f(C["ostali"][0]), f(C["ostali"][1]), yoy(*C["ostali"])]),
+                   ["Materijalni troškovi", f(C["materijal"][0]), f(C["materijal"][1]), yoy(*C["materijal"])],
+                   ["Troškovi osoblja", f(C["osoblje"][0]), f(C["osoblje"][1]), yoy(*C["osoblje"])],
+                   ["Amortizacija", f(C["amort"][0]), f(C["amort"][1]), yoy(*C["amort"])],
+                   ["Ostali poslovni rashodi (neto)", f(C["ostalo_tr"][0]), f(C["ostalo_tr"][1]), yoy(*C["ostalo_tr"])],
+                   ("__cls", "tot", ["EBITDA (iskazana)", f(C["ebitda"][0]), f(C["ebitda"][1]), yoy(*C["ebitda"])]),
+                   ("__cls", "sub", ["EBITDA normalizirana (uprava)", f(C["ebitda_n"][0]), f(C["ebitda_n"][1]), yoy(*C["ebitda_n"])]),
+                   ["Dobit prije poreza", f(C["dpp"][0]), f(C["dpp"][1]), yoy(*C["dpp"])],
+                   ("__cls", "tot", ["Neto dobit", f(C["dobit"][0]), f(C["dobit"][1]), yoy(*C["dobit"])]),
+                   ["Neto marža", pct(C["dobit"][0] / C["ukupni"][0] * 100), pct(C["dobit"][1] / C["ukupni"][1] * 100), ""],
+                   ["EBITDA marža (iskazana / normalizirana)", f"{pct(C['ebitda'][0]/C['poslovni'][0]*100)} / {pct(C['ebitda_n'][0]/C['poslovni'][0]*100)}", f"{pct(C['ebitda'][1]/C['poslovni'][1]*100)} / {pct(C['ebitda_n'][1]/C['poslovni'][1]*100)}", ""],
+               ], cls="num fin")
+               + '<p class="note">EBITDA = dobit prije poreza + financijski rashodi − financijski prihodi + amortizacija. Ostali poslovni rashodi (neto) uključuju ostale troškove, vrijednosna usklađenja, rezerviranja i ostale poslovne rashode, umanjeno za promjenu zaliha.</p>'))
+
+fi.append(kpi("Grupa: prihodi 2025.", "580,0 M €", f"+4,5 %; prodaja 562,2 M € (+6,3 %){r('kons')}"))
+fi.append(kpi("Grupa: neto dobit", "37,5 M €", f"2024.: 44,2 M €{r('kons')}"))
+fi.append(kpi("Grupa: ROE 2025.", pct(c_roe), f"udio kapitala {pct(C['kapital'][1]/C['aktiva'][1]*100)}{r('kons')}"))
+fi.append(kpi("Grupa: neto dug", "25,6 M €", f"0,3 × normalizirana EBITDA{r('kons')}"))
+
+fi.append(card("f-kons-troskovi", "Struktura rashoda i prodaje grupe",
+               stack_rows([(f"{y}.", [C["materijal"][i], C["osoblje"][i], C["amort"][i], C["ostalo_tr"][i]]) for i, y in enumerate((2024, 2025))],
+                          [("Materijal i usluge", "--c1"), ("Osoblje", "--c2"), ("Amortizacija", "--c3"), ("Ostalo", "--c4")])
+               + p(f"Materijalni troškovi gotovo se nisu promijenili (+0,5 %) iako je prodaja porasla 6,3 %, pa je bruto marža na sirovinama porasla. Troškovi osoblja porasli su 16,8 % uz 1,9 % više zaposlenih, a trošak po zaposlenom s {f(C['osoblje'][0]/C['zap'][0]*1000,1)} na {f(C['osoblje'][1]/C['zap'][1]*1000,1)} tisuća € godišnje{r('kons')}.")
+               + stack_rows([(f"Prodaja {y}.", [C["pr_tuz"][i], C["roba_tuz"][i], C["pr_ino"][i], C["roba_ino"][i]]) for i, y in enumerate((2024, 2025))],
+                            [("Proizvodi, Hrvatska", "--c1"), ("Roba, Hrvatska", "--c4"), ("Proizvodi, inozemstvo", "--c2"), ("Roba, inozemstvo", "--c3")])
+               + f'<p class="note">Postoci su udio u ukupnim rashodima, odnosno prihodima od prodaje{r("kons")}.</p>', "s6"))
+
+fi.append(card("f-kons-bilanca", "Konsolidirana bilanca i novčani tok",
+               table(["M €", "31. 12. 2024.", "31. 12. 2025."], [
+                   ["Dugotrajna imovina", f(C["dug_imov"][0]), f(C["dug_imov"][1])],
+                   ["Zalihe", f(C["zalihe"][0]), f(C["zalihe"][1])],
+                   ["Potraživanja od kupaca", f(C["potr_kupci"][0]), f(C["potr_kupci"][1])],
+                   ["Novac i dani depoziti", f(C["novac"][0] + C["fin_kr"][0]), f(C["novac"][1] + C["fin_kr"][1])],
+                   ("__cls", "tot", ["Ukupna aktiva", f(C["aktiva"][0]), f(C["aktiva"][1])]),
+                   ["Kapital i rezerve", f(C["kapital"][0]), f(C["kapital"][1])],
+                   ["Bankovni krediti (ukupno)", f(C["krediti"][0]), f(C["krediti"][1])],
+                   ["Obveze prema dobavljačima", f(C["dobavljaci"][0]), f(C["dobavljaci"][1])],
+                   ("__cls", "sub", ["Tekuća / ubrzana likvidnost", "1,85 / 1,25", "1,93 / 1,32"]),
+                   ("__cls", "sub", ["Dani naplate (kupci / prodaja × 365)", f(C['potr_kupci'][0]/C['prodaja'][0]*365,0), f(C['potr_kupci'][1]/C['prodaja'][1]*365,0)]),
+               ], cls="num fin")
+               + table(["Novčani tok, M €", "2024.", "2025."], [
+                   ["Iz poslovnih aktivnosti", f(C["ocf"][0]), f(C["ocf"][1])],
+                   ["Ulaganja u imovinu", f(-C["capex"][0]), f(-C["capex"][1])],
+                   ("__cls", "tot", ["Slobodni novčani tok", f(C["ocf"][0] - C["capex"][0]), f(C["ocf"][1] - C["capex"][1])]),
+                   ["Isplaćene dividende", f(-C["div"][0]), "0,0"],
+                   ["Otkup manjinskih udjela", "−9,4", "0,0"],
+                   ["Otplata kredita (neto)", f(6.193 - 11.334), f(0.351 - 12.618)],
+               ], cls="num fin")
+               + p(f"Krediti su kod Zagrebačke banke, PBZ-a, OTP banke i Erste banke, uz kamate od 1,2 % do 4,3 %, a smanjuju se redovnom otplatom{r('kons')}. Grupa je u 2025. dio novca (oko 26 M €) oročila kao depozite, pa je stanje novca palo s 49,2 na 35,3 M €, a dani depoziti porasli s 11,9 na 31,3 M €{r('kons')}. Dobit Vindije d.o.o. za 2025. (18,05 M €) u cijelosti je raspoređena u zadržanu dobit{r('odluka')}."), "s6"))
+
+fi.append(card("f-grupa", "Društva grupe pojedinačno",
                table(["Društvo", "2023.", "2024.", "2025.", "Napomena"], [
                    [f"Vindija d.o.o.{r('crobiz')}", "473,5", "492,0", "520,0", "mljekara, sokovi"],
                    [f"Koka d.o.o.{r('koka')}", "214,4", "216,2", "247,3", "piletina"],
@@ -454,27 +540,30 @@ fi.append(card("f-grupa", "Grupa u brojkama",
                    [f"Vindija Sarajevo{r('sa')}"] + [f(v) for v in SA["prihod"]] + ["distribucija BiH"],
                    [f"Vindija trgovina{r('trg')}", "23,1", "23,6", "23,8", "maloprodaja, gubitak"],
                ], cls="num")
-               + p(f"Prema Fininim podacima objavljenima u medijima, grupa je u 2023. imala oko 750 M € prihoda i 31 M € dobiti{r('pivac')}, a u 2025. više od 800 M € poslovnih prihoda{r('danica26')}. Predsjednik uprave Nenad Klepač u rujnu 2024. naveo je godišnji prihod od 538 M €{r('bloom')}, što vjerojatno odgovara samo matičnom društvu ili konsolidaciji s eliminacijama. Imovina grupe na kraju 2024. bila je oko 353 M €{r('odr')}.")
+               + p(f"Zbroj ukupnih prihoda pojedinih društava u 2025. je oko 870 M €, a konsolidirani prihod grupe 580 M €{r('kons')}. Razlika od oko 290 M € je prodaja unutar grupe, ponajprije Kokinih i Vindonovih proizvoda koje Vindija d.o.o. preprodaje kupcima. Mediji su ranije navodili 750 M € (2023.) i više od 800 M € (2025.){r('pivac','danica26')}, što odgovara zbroju pojedinačnih društava, a ne konsolidiranom iznosu.")
                + '<p class="note">Iznosi su ukupni prihodi u M €. Zbroj pojedinačnih društava nije prihod grupe jer uključuje prodaju unutar grupe.</p>'))
 
 fi.append(card("f-vrijednost", "Vrijednost kompanije",
-               p(f"Pri prijenosu dionica u svibnju 2025. manjinski dioničari dobili su 5.287,78 € po dionici{r('danica25')}. Iz Liderovih podataka (46.379 dionica = 59,84 %) slijedi da Vindija ima oko {f(SHARES,0)} dionica{r('lider22')}, pa ta cijena odgovara vrijednosti cijelog društva od oko {f(implied,0)} M €. Danica za 98 % udjela navodi oko 401 M €{r('danica25')}.")
+               p(f"Pri prijenosu dionica u svibnju 2025. manjinski dioničari dobili su 5.287,78 € po dionici{r('danica25')}. Iz Liderovih podataka (46.379 dionica = 59,84 %) slijedi da Vindija ima oko {f(SHARES,0)} dionica{r('lider22')}, pa ta cijena odgovara vrijednosti cijelog društva od oko {f(implied,0)} M €. Danica za 98 % udjela navodi oko 401 M €{r('danica25')}. U odnosu na konsolidirane brojke grupe to je oko {f(implied/C['dobit'][0],0)} puta dobit iz 2024. i oko {f((implied+C['neto_dug'][1])/C['ebitda_n'][1],1)} puta normalizirana EBITDA{r('kons')}.")
                + table(["Pokazatelj (vlastiti izračun)", "Vrijednost"], [
                    ["Implicirana vrijednost 100 % dionica", f"{f(implied,0)} M €"],
                    ["Cijena / neto dobit 2024.", f"{f(implied/30.02,1)} ×"],
                    ["Cijena / neto dobit 2025.", f"{f(implied/18.05,1)} ×"],
-                   ["Cijena / knjigovodstveni kapital 2024.", f"{f(implied/116.41,1)} ×"],
+                   ["Cijena / knjigovodstveni kapital Vindije 2024.", f"{f(implied/116.41,1)} ×"],
+                   ["Cijena / konsolidirana dobit grupe 2024.", f"{f(implied/C['dobit'][0],1)} ×"],
+                   ["Cijena / konsolidirani kapital grupe 2025.", f"{f(implied/C['kapital'][1],1)} ×"],
+                   ["(Cijena + neto dug) / normalizirana EBITDA 2025.", f"{f((implied+C['neto_dug'][1])/C['ebitda_n'][1],1)} ×"],
                ])
                + f'<p class="note">Mediji su ranije navodili procjene od 700 M € do 1 mlrd. € za cijelu Vindiju{r("danica9","bloom")}; one se vjerojatno odnose na cijelu grupu i nisu službene.</p>', "s6"))
 
 fi.append(card("f-pitanja", "Teme za daljnju analizu",
                '<ul class="q">' + "".join(f"<li>{x}</li>" for x in [
-                   "Zašto su rashodi u 2025. rasli brže od prihoda: otkupna cijena mlijeka, plaće (+13 % bruto) ili energija?",
-                   "Kolika je zaduženost prema bankama i koliko kratkoročnih obveza čine dobavljači (mljekari, kooperanti)?",
+                   "Na što se odnose kazne, penali i štete od 9,4 M € u 2025. i hoće li se ponoviti?",
+                   "Koliko rast troškova osoblja (+16,8 %) dugoročno smanjuje maržu ako cijene ostanu pod Vladinim ograničenjem?",
                    "Kakvi su rezultati srpskih društava (Lajkovac, Valjevo, Plandište) i ViR-a 1898?",
-                   "Kolika je dividenda isplaćena holdingu i kako se financirao otkup manjinskih dionica?",
+                   "Kako će se koristiti 31 M € depozita i hoće li holding nastaviti s dividendama (10,3 M € u 2025.)?",
                    "Može li Vindija trgovina doći do pozitivnog rezultata ili je njezina uloga prvenstveno marketinška?",
-                   "Kakav je konsolidirani novčani tok grupe nakon ulaganja od 27 M € u 2024. i 20 M € u valionicu?",
+                   "Konsolidirana izvješća Vindije d.d. za 2021.–2023. omogućila bi petogodišnji niz za cijelu grupu.",
                ]) + "</ul>", "s6"))
 
 fi.append(card("f-formule", "Kako se računaju pokazatelji",
@@ -488,20 +577,26 @@ fi.append(card("f-formule", "Kako se računaju pokazatelji",
                    ["Dani naplate", "potraživanja od kupaca / prihodi × 365"],
                    ["Udio kapitala", "kapital i rezerve / ukupna pasiva"],
                ], cls="kvt")))
-fi.append(sources_card("financije", {"crobiz", "fina", "cw", "danica26", "marx", "odr", "koka", "vindon", "sa", "trg", "pivac", "bloom", "danica25", "lider22", "danica9"}))
+fi.append(sources_card("financije", {"crobiz", "fina", "cw", "danica26", "marx", "odr", "koka", "vindon", "sa", "trg", "pivac", "bloom", "danica25", "lider22", "danica9", "kons", "odluka"}))
+
+# konsolidirani blok (kartica, 4 KPI-ja, 2 kartice) odmah iza pregleda Vindije
+_i = next(i for i, x in enumerate(fi) if 'id="f-konsolidirano"' in x)
+_blk = fi[_i:_i + 7]
+del fi[_i:_i + 7]
+fi[1:1] = _blk
 
 # ---------------------------------------------------------------- stranica: Zaključci
 
 zk = []
 zk.append(card("r-zakljucci", "Glavni nalazi",
                '<div class="cards3">' + "".join(f'<div class="mini"><h4>{h}</h4><p>{t}</p></div>' for h, t in [
-                   ("Stabilan, umjeren rast", f"Prihodi Vindije rastu oko {pct(cagr,0)} godišnje, približno u skladu s rastom cijena hrane. Rast je ravnomjeran, bez velikih skokova."),
-                   ("Promjenjiva dobit", "Neto marža kretala se od 0,1 % do 6,1 %. Rezultat snažno ovisi o odnosu otkupnih i prodajnih cijena, što se vidi u padu dobiti 2025. unatoč rastu prihoda."),
-                   ("Jačanje bilance", "Kapital je u dvije godine porastao za 28 %, a dugoročne obveze smanjile su se za trećinu. Udio kapitala u izvorima je oko 46 %."),
+                   ("Grupa veća od matice", f"Konsolidirano grupa ima 580 M € prihoda i 37,5 M € dobiti, dvostruko više dobiti od Vindije d.o.o. Prihodi Vindije rastu oko {pct(cagr,0)} godišnje."),
+                   ("Jednokratni rashodi u 2025.", "Dobit grupe pala je 15 % zbog 11,3 M € jednokratnih rashoda (najviše kazne, penali i štete). Normalizirana EBITDA porasla je 22 % na 80 M €."),
+                   ("Jaka bilanca", "Kapital grupe čini 55 % izvora, neto dug je 25,6 M € (0,3 × EBITDA), a tekuća likvidnost 1,93. Krediti se redovno otplaćuju."),
                    ("Koka kao drugi stup", "Peradarski dio grupe raste brže od mliječnog i u 2025. donosi gotovo jednaku dobit kao Vindija, uz upola manji prihod."),
                    ("Okrupnjeno vlasništvo", "Od 2025. grupu u cijelosti drže dvije kćeri osnivača preko holdinga, a Vindija je d.o.o. Uprava je 2024. izjavila da prodaja nije u planu."),
-                   ("Ulaganja iz vlastitih sredstava", "Valionica od 20 M € i nove proizvodne linije financirane su vlastitim sredstvima, uz ukupna ulaganja grupe od 27,3 M € u 2024."),
-               ]) + "</div>" + f'<p class="note">Nalazi se temelje na podacima iz izvora navedenih na ostalim stranicama{r("crobiz","cw","koka","odr","bloom")}.</p>'))
+                   ("Ulaganja iz vlastitih sredstava", "Ulaganja su porasla s 27,3 na 34,4 M €, a slobodni novčani tok i dalje je pozitivan (16,8 M € u 2025.). Valionica je financirana vlastitim sredstvima."),
+               ]) + "</div>" + f'<p class="note">Nalazi se temelje na podacima iz izvora navedenih na ostalim stranicama{r("crobiz","cw","koka","odr","bloom","kons")}.</p>'))
 zk.append(card("r-kontroling", "Teme za kontroling u prehrambenoj industriji",
                '<div class="cards2">' + "".join(f'<div class="mini"><h4>{h}</h4><ul>{"".join(f"<li>{x}</li>" for x in li)}</ul></div>' for h, li in [
                    ("Sirovina i marža", ["Osjetljivost dobiti na otkupnu cijenu mlijeka (npr. +1 cent po litri)", "Marža po kategoriji: mlijeko, jogurti, sirevi, sokovi", "Praćenje cijena hrane za životinje kod Koke"]),
@@ -511,13 +606,13 @@ zk.append(card("r-kontroling", "Teme za kontroling u prehrambenoj industriji",
                ]) + "</div>"))
 zk.append(card("r-nedostaje", "Što još nedostaje",
                '<ol class="miss">' + "".join(f"<li>{x}</li>" for x in [
-                   "Konsolidirano godišnje izvješće grupe Vindija (nije javno objavljeno).",
-                   "Puni GFI Vindije: struktura rashoda, zalihe, kratkotrajna imovina, krediti.",
+                   "Konsolidirana izvješća Vindije d.d. za 2021.–2023. (za 2024. i 2025. dostupno izvješće Vindija Grupe).",
+                   "Pojedinačni puni GFI Vindije d.o.o.: struktura rashoda i zalihe matice.",
                    "Izvješća srpskih društava iz APR-a (Vindija Lajkovac, Vindija Vet, FSH Unip+).",
                    "ViR 1898 d.o.o. i Vindija Internacional Skopje.",
                    "Količine otkupljenog mlijeka i proizvodnje mesa po godinama.",
                ]) + "</ol>"))
-zk.append(sources_card("zakljucci", {"crobiz", "cw", "koka", "odr", "bloom"}))
+zk.append(sources_card("zakljucci", {"crobiz", "cw", "koka", "odr", "bloom", "kons"}))
 
 # ---------------------------------------------------------------- sklapanje
 
@@ -529,7 +624,7 @@ PAGES = [
     ("djelatnosti", "Djelatnosti", '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>', dj,
      [("d-asortiman", "Asortiman i brendovi"), ("d-mreza", "Tržišta i prodaja"), ("d-proizvodnja", "Otkup i proizvodnja"), ("d-ulaganja", "Ulaganja"), ("d-okolis", "Okoliš i energija")]),
     ("financije", "Financije", '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', fi,
-     [("f-pregled", "Prihod i dobit 2021.–2025."), ("f-rdg", "Prihodi i rashodi"), ("f-bilanca", "Bilanca i likvidnost"), ("f-dupont", "DuPont analiza"), ("f-zaposleni", "Zaposleni i plaće"), ("f-koka", "Koka"), ("f-grupa", "Grupa u brojkama"), ("f-vrijednost", "Vrijednost kompanije"), ("f-pitanja", "Teme za daljnju analizu"), ("f-formule", "Kako se računaju pokazatelji")]),
+     [("f-pregled", "Vindija 2021.–2025."), ("f-konsolidirano", "Grupa konsolidirano"), ("f-kons-troskovi", "Rashodi i prodaja grupe"), ("f-kons-bilanca", "Bilanca i novčani tok grupe"), ("f-rdg", "Prihodi i rashodi"), ("f-bilanca", "Bilanca i likvidnost"), ("f-dupont", "DuPont analiza"), ("f-zaposleni", "Zaposleni i plaće"), ("f-koka", "Koka"), ("f-grupa", "Društva pojedinačno"), ("f-vrijednost", "Vrijednost kompanije"), ("f-pitanja", "Teme za daljnju analizu"), ("f-formule", "Kako se računaju pokazatelji")]),
     ("zakljucci", "Zaključci", '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>', zk,
      [("r-zakljucci", "Glavni nalazi"), ("r-kontroling", "Teme za kontroling"), ("r-nedostaje", "Što još nedostaje")]),
 ]
