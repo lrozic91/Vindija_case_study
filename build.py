@@ -53,6 +53,7 @@ SRC = [
     ("kons", "Vindija Grupa d.o.o.: Godišnje konsolidirano izvješće za 2025. (revizor BDO Croatia), Fina RGFI javna objava", "https://rgfi.fina.hr/JavnaObjava-web/"),
     ("holding", "Vindija Grupa d.o.o.: Bilješke uz financijske izvještaje 2025. (pojedinačno), Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
     ("odluka", "Vindija d.o.o.: Odluka o upotrebi dobiti za 2025., Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
+    ("vdd", "Vindija d.o.o.: Godišnje izvješće za 2025. (konsolidirano i pojedinačno), Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
 ]
 SRC_NUM = {k: i + 1 for i, (k, _, _) in enumerate(SRC)}
 
@@ -67,7 +68,7 @@ YRS = [2021, 2022, 2023, 2024, 2025]
 V = {  # VINDIJA d.o.o. (prije d.d.), M €
     "prihod": [427.26, 459.68, 473.51, 492.00, 519.98],
     "dobit": [0.60, 2.43, 20.74, 30.02, 18.05],
-    "aktiva": [252.49, 250.84, 249.17, 274.46, 269.39],
+    "aktiva": [252.49, 250.84, 249.17, 274.46, 287.96],
 }
 B = {  # bilanca 2023.–2025., M € (CompanyWall / Fina)
     "yrs": [2023, 2024, 2025],
@@ -75,7 +76,7 @@ B = {  # bilanca 2023.–2025., M € (CompanyWall / Fina)
     "kapital": [96.61, 116.41, 124.13],
     "kro": [107.19, 112.87, 118.32],
     "dro": [40.12, 35.89, 26.94],
-    "aktiva": [249.17, 274.46, 269.39],
+    "aktiva": [249.17, 274.46, 287.96],
     "potr": [43.95, 45.65, 49.82],
     "zap": [1311, 1329, 1355],
     "bruto": [1622, 1828, 2061],
@@ -419,24 +420,27 @@ fi.append(card("f-pregled", "Vindija d.o.o.: prihod i dobit 2021.–2025.",
                    ["Neto marža"] + [pct(d / pr * 100) for d, pr in zip(V["dobit"], V["prihod"])],
                    ["Ukupna aktiva"] + [f(v) for v in V["aktiva"]],
                ])
-               + f'<p class="note">Neto dobit 2025. od 18,05 M € potvrđena je Odlukom o upotrebi dobiti{r("odluka")}; Crobiz i Danica navode oko 17,0 M €{r("crobiz","danica26")}. Ukupna aktiva 2025.: CompanyWall 269,4 M €, Crobiz 286,5 M €.</p>'))
+               + f'<p class="note">Neto dobit 2025. od 18,05 M € potvrđena je Odlukom o upotrebi dobiti{r("odluka")}; Crobiz i Danica navode oko 17,0 M €{r("crobiz","danica26")}. Ukupna aktiva 2025. od 288,0 M € preuzeta je iz godišnjeg izvješća{r("vdd")}.</p>'))
 
 fi.append(kpi("Prosječni rast prihoda", pct(cagr), "godišnje, 2021.–2025."))
 fi.append(kpi("EBITDA 2025.", "27,4 M €", f"EBITDA marža {pct(27.40/519.98*100)}{r('fina')}"))
 fi.append(kpi("Povrat na kapital 2025.", pct(roe25), f"2024.: {pct(roe24)}"))
-fi.append(kpi("Udio kapitala u izvorima", pct(124.13/269.39*100), f"2023.: {pct(96.61/249.17*100)}{r('cw')}"))
+fi.append(kpi("Udio kapitala u izvorima", pct(124.13/287.96*100), f"2023.: {pct(96.61/249.17*100)}{r('cw')}"))
 
 fi.append(card("f-rdg", "Prihodi, rashodi i porez 2023.–2025.",
-               p(f"U 2025. prihodi su porasli za 5,7 %, a ukupni rashodi za 9,1 % (s 456,3 na 498,0 M €). Zato je dobit prije poreza pala s 35,7 na 22,0 M €{r('cw')}. Razlika između dobiti prije poreza i neto dobiti odgovara porezu na dobit od oko 18 %.")
+               p(f"U 2025. prihodi su porasli za 5,7 %, a ukupni rashodi za 9,1 % (s 456,3 na 498,0 M €). Zato je dobit prije poreza pala s 35,7 na 22,0 M €{r('cw','vdd')}. Rashodi uključuju 5,9 M € jednokratnih stavki: 4,0 M € naknade za prijevremeni raskid ugovora s dobavljačem radi sklapanja povoljnijeg ugovora i rezerviranja za sudske sporove. Bez njih je EBITDA Vindije 33,4 M € (2024.: 31,0 M €, +7,4 %){r('vdd')}.",
+                 f"Vindija je holdingu isplatila 10,3 M € dividende u 2025. i 7,1 M € u 2024., a od ovisnih društava primila 3,3 i 4,7 M €{r('vdd')}.")
                + table(["M €", "2023.", "2024.", "2025."], [
                    ["Ukupni prihodi", "473,51", "492,00", "519,98"],
                    ["Ukupni rashodi"] + [f(v, 2) for v in B["rashodi"]],
                    ("__cls", "tot", ["Dobit prije poreza"] + [f(v, 2) for v in pre_tax]),
                    ["Neto dobit", "20,75", "30,02", "18,05"],
                    ("__cls", "sub", ["Implicirani porez (stopa)"] + [f"{f(pt-nd,2)} ({pct((pt-nd)/pt*100,0)})" for pt, nd in zip(pre_tax, [20.75, 30.02, 18.05])]),
-                   ["EBIT / EBITDA", "–", "–", "18,71 / 27,40"],
+                   ["EBITDA iskazana / normalizirana", "–", "– / 31,0", "27,4 / 33,4"],
+                   ("__cls", "sub", ["Troškovi osoblja", "–", "29,15", "33,51"]),
+                   ("__cls", "sub", ["Materijalni troškovi (uklj. robu iz grupe)", "–", "408,11", "437,94"]),
                ], cls="num fin")
-               + f'<p class="note">Izvori: CompanyWall (podaci Fine){r("cw")}, Fina Info.BIZ za EBIT i EBITDA{r("fina")}. Struktura rashoda (materijal, osoblje, amortizacija) nije javno dostupna bez punog GFI-ja.</p>', "s6"))
+               + f'<p class="note">Izvori: CompanyWall (podaci Fine){r("cw")}, Fina Info.BIZ za EBIT i EBITDA{r("fina")}. Normalizirana EBITDA, troškovi i dividende iz godišnjeg izvješća{r("vdd")}.</p>', "s6"))
 
 fi.append(card("f-bilanca", "Bilanca i likvidnost",
                stack_rows([(f"{y}.", [e, d, k, a - e - d - k]) for y, e, d, k, a in zip(B["yrs"], B["kapital"], B["dro"], B["kro"], B["aktiva"])],
@@ -449,7 +453,7 @@ fi.append(card("f-bilanca", "Bilanca i likvidnost",
                    ["Potraživanja od kupaca"] + [f(v, 2) for v in B["potr"]],
                    ("__cls", "sub", ["Dani naplate (potraživanja / prihod × 365)"] + [f(pv / pr * 365, 0) for pv, pr in zip(B["potr"], [473.51, 492.00, 519.98])]),
                ], cls="num fin")
-               + p(f"Udio kapitala u izvorima financiranja porastao je s {pct(96.61/249.17*100)} na {pct(124.13/269.39*100)}, a dugoročne obveze smanjile su se s 40,1 na 26,9 M €{r('cw')}. Kratkoročne obveze su porasle na 118,3 M €. Bez podataka o kratkotrajnoj imovini i zalihama nije moguće izračunati tekuću likvidnost."), "s6"))
+               + p(f"Udio kapitala u izvorima financiranja porastao je s {pct(96.61/249.17*100)} na {pct(124.13/287.96*100)}, a dugoročne obveze smanjile su se s 40,1 na 26,9 M €{r('cw')}. Kratkoročne obveze su porasle na 118,3 M €. Tekuća likvidnost Vindije je 0,92, ispod 1, jer ima 70,4 M € obveza prema društvima unutar grupe (2024.: 58,7 M €). To su vjerojatno obveze za proizvode Koke i Vindona koje Vindija prodaje kupcima{r('vdd')}. Neto dug Vindije d.o.o. je 12,5 M €, a grupe bez holdinga 29,0 M €{r('vdd')}."), "s6"))
 
 fi.append(card("f-dupont", "DuPont analiza povrata na kapital",
                p("Povrat na kapital (ROE) rastavlja se na tri dijela: koliko dobiti ostaje od svakog eura prihoda, koliko prihoda donosi svaki euro imovine i koliko je imovina financirana tuđim izvorima. Prosjeci imovine i kapitala računaju se iz početnog i završnog stanja.")
@@ -478,7 +482,7 @@ def yoy(a, b):
 
 fi.append(card("f-konsolidirano", "Grupa Vindija konsolidirano: 2024. i 2025.",
                p(f"Revidirano konsolidirano izvješće Vindija Grupe d.o.o. (holding, Vindija i ovisna društva) prvi put daje brojke cijele grupe. Revizor BDO Croatia izrazio je nemodificirano mišljenje{r('kons')}. Grupa je u 2025. ostvarila 580,0 M € ukupnih prihoda (+4,5 %) i 37,5 M € neto dobiti (−15,0 %){r('kons')}.",
-                 f"Pad dobiti uglavnom je posljedica jednokratnih rashoda od 11,3 M €. Najveća stavka su kazne, penali i štete od 9,4 M € (2024.: 0,02 M €), a porezi i naknade koji ne ovise o rezultatu porasli su s 0,5 na 5,3 M €{r('kons')}. Bez tih stavki uprava iskazuje normaliziranu EBITDA od 80,0 M € (2024.: 65,5 M €){r('kons')}. Izvješće ne opisuje pojedinačno o kojim se kaznama radi.")
+                 f"Pad dobiti uglavnom je posljedica jednokratnih rashoda od 11,3 M €. Najveća stavka su kazne, penali i štete od 9,4 M € (2024.: 0,02 M €), a porezi i naknade koji ne ovise o rezultatu porasli su s 0,5 na 5,3 M €{r('kons')}. Bez tih stavki uprava iskazuje normaliziranu EBITDA od 80,0 M € (2024.: 65,5 M €){r('kons')}. Prema bilješkama, 9,36 M € te stavke je jednokratna naknada za prijevremeni raskid ugovora s dobavljačem radi sklapanja povoljnijeg ugovora; dio je plaćen u 2025., a ostatak će se plaćati sljedećih godina{r('vdd')}.")
                + table(["M €", "2024.", "2025.", "Promjena"], [
                    ["Ukupni prihodi", f(C["ukupni"][0]), f(C["ukupni"][1]), yoy(*C["ukupni"])],
                    ("__cls", "sub", ["od toga prihodi od prodaje", f(C["prodaja"][0]), f(C["prodaja"][1]), yoy(*C["prodaja"])]),
@@ -494,7 +498,7 @@ fi.append(card("f-konsolidirano", "Grupa Vindija konsolidirano: 2024. i 2025.",
                    ["Neto marža", pct(C["dobit"][0] / C["ukupni"][0] * 100), pct(C["dobit"][1] / C["ukupni"][1] * 100), ""],
                    ["EBITDA marža (iskazana / normalizirana)", f"{pct(C['ebitda'][0]/C['poslovni'][0]*100)} / {pct(C['ebitda_n'][0]/C['poslovni'][0]*100)}", f"{pct(C['ebitda'][1]/C['poslovni'][1]*100)} / {pct(C['ebitda_n'][1]/C['poslovni'][1]*100)}", ""],
                ], cls="num fin")
-               + '<p class="note">EBITDA = dobit prije poreza + financijski rashodi − financijski prihodi + amortizacija. Ostali poslovni rashodi (neto) uključuju ostale troškove, vrijednosna usklađenja, rezerviranja i ostale poslovne rashode, umanjeno za promjenu zaliha.</p>'))
+               + f'<p class="note">Godišnje izvješće Vindije d.o.o. konsolidira istu grupu bez holdinga i daje gotovo iste brojke: 579,9 M € prihoda, 37,7 M € dobiti i 208,2 M € kapitala{r("vdd")}. Razlike potječu od troškova, kredita i zajmova holdinga.</p><p class="note">EBITDA = dobit prije poreza + financijski rashodi − financijski prihodi + amortizacija. Ostali poslovni rashodi (neto) uključuju ostale troškove, vrijednosna usklađenja, rezerviranja i ostale poslovne rashode, umanjeno za promjenu zaliha.</p>'))
 
 fi.append(kpi("Grupa: prihodi 2025.", "580,0 M €", f"+4,5 %; prodaja 562,2 M € (+6,3 %){r('kons')}"))
 fi.append(kpi("Grupa: neto dobit", "37,5 M €", f"2024.: 44,2 M €{r('kons')}"))
@@ -558,7 +562,7 @@ fi.append(card("f-vrijednost", "Vrijednost kompanije",
 
 fi.append(card("f-pitanja", "Teme za daljnju analizu",
                '<ul class="q">' + "".join(f"<li>{x}</li>" for x in [
-                   "Na što se odnose kazne, penali i štete od 9,4 M € u 2025. i hoće li se ponoviti?",
+                   "Koliko će novi, povoljniji ugovor s dobavljačem uštedjeti u odnosu na jednokratnu naknadu od 9,4 M € za raskid starog?",
                    "Koliko rast troškova osoblja (+16,8 %) dugoročno smanjuje maržu ako cijene ostanu pod Vladinim ograničenjem?",
                    "Kakvi su rezultati srpskih društava (Lajkovac, Valjevo, Plandište) i ViR-a 1898?",
                    "Kako će se koristiti 31 M € depozita i hoće li holding nastaviti s dividendama (10,3 M € u 2025.)?",
@@ -577,7 +581,7 @@ fi.append(card("f-formule", "Kako se računaju pokazatelji",
                    ["Dani naplate", "potraživanja od kupaca / prihodi × 365"],
                    ["Udio kapitala", "kapital i rezerve / ukupna pasiva"],
                ], cls="kvt")))
-fi.append(sources_card("financije", {"crobiz", "fina", "cw", "danica26", "marx", "odr", "koka", "vindon", "sa", "trg", "pivac", "bloom", "danica25", "lider22", "danica9", "kons", "odluka"}))
+fi.append(sources_card("financije", {"vdd", "crobiz", "fina", "cw", "danica26", "marx", "odr", "koka", "vindon", "sa", "trg", "pivac", "bloom", "danica25", "lider22", "danica9", "kons", "odluka"}))
 
 # konsolidirani blok (kartica, 4 KPI-ja, 2 kartice) odmah iza pregleda Vindije
 _i = next(i for i, x in enumerate(fi) if 'id="f-konsolidirano"' in x)
@@ -591,7 +595,7 @@ zk = []
 zk.append(card("r-zakljucci", "Glavni nalazi",
                '<div class="cards3">' + "".join(f'<div class="mini"><h4>{h}</h4><p>{t}</p></div>' for h, t in [
                    ("Grupa veća od matice", f"Konsolidirano grupa ima 580 M € prihoda i 37,5 M € dobiti, dvostruko više dobiti od Vindije d.o.o. Prihodi Vindije rastu oko {pct(cagr,0)} godišnje."),
-                   ("Jednokratni rashodi u 2025.", "Dobit grupe pala je 15 % zbog 11,3 M € jednokratnih rashoda (najviše kazne, penali i štete). Normalizirana EBITDA porasla je 22 % na 80 M €."),
+                   ("Jednokratni rashodi u 2025.", "Dobit grupe pala je 15 % zbog 11,3 M € jednokratnih rashoda (najviše 9,4 M € naknade za raskid ugovora s dobavljačem radi povoljnijeg ugovora). Normalizirana EBITDA porasla je 22 % na 80 M €."),
                    ("Jaka bilanca", "Kapital grupe čini 55 % izvora, neto dug je 25,6 M € (0,3 × EBITDA), a tekuća likvidnost 1,93. Krediti se redovno otplaćuju."),
                    ("Koka kao drugi stup", "Peradarski dio grupe raste brže od mliječnog i u 2025. donosi gotovo jednaku dobit kao Vindija, uz upola manji prihod."),
                    ("Okrupnjeno vlasništvo", "Od 2025. grupu u cijelosti drže dvije kćeri osnivača preko holdinga, a Vindija je d.o.o. Uprava je 2024. izjavila da prodaja nije u planu."),
@@ -612,7 +616,7 @@ zk.append(card("r-nedostaje", "Što još nedostaje",
                    "ViR 1898 d.o.o. i Vindija Internacional Skopje.",
                    "Količine otkupljenog mlijeka i proizvodnje mesa po godinama.",
                ]) + "</ol>"))
-zk.append(sources_card("zakljucci", {"crobiz", "cw", "koka", "odr", "bloom", "kons"}))
+zk.append(sources_card("zakljucci", {"vdd", "crobiz", "cw", "koka", "odr", "bloom", "kons"}))
 
 # ---------------------------------------------------------------- sklapanje
 
