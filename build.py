@@ -296,7 +296,7 @@ o_nama.append(f'<div class="colstack s5">{card("o-model", "Poslovni model", mode
 
 vl = p(
     f"Vindija je obiteljska kompanija. Osnivač Dragutin Drk do smrti je imao oko 96 % dionica{r('lider22','forbes24')}. Nasljedstvom su dionice podijeljene između udovice i troje djece, a zatim su se tijekom 2023. i 2024. okrupnile u rukama dviju kćeri{r('lider22','danica6')}.",
-    f"Danas je jedini član Vindije d.o.o. holding Vindija Grupa d.o.o. (temeljni kapital 343,2 M €), čije su članice Tamara Drk-Vojnović i Dubravka Drk-Mravlinčić{r('fina','finag')}. Detaljan tijek promjena nalazi se na stranici Grupa.",
+    f"Danas je jedini član Vindije d.o.o. holding Vindija Grupa d.o.o. (temeljni kapital 343,2 M €), čije su članice Tamara Drk-Vojnović i Dubravka Drk-Mravlinčić{r('fina','finag')}.",
 )
 ppl = [
     ("TD", "Tamara Drk-Vojnović", "vlasnica i članica uprave Vindija Grupe; nadzorni odbor Vindije", "var(--green)"),
@@ -353,7 +353,9 @@ own_rows = [
     ("svibanj 2025.", [0, 97.94, 0, 0, 2.06]),
 ]
 own_cats = [("Božena Drk (udovica)", "--c4"), ("Kćeri (izravno, zatim preko Vindija Grupe)", "--c1"), ("Nenad Drk (sin)", "--c2"), ("Račun u OTP banci", "--c3"), ("Vlastite dionice i ostali", "--cx")]
-g.append(card("g-vlasnistvo", "Kako se mijenjalo vlasništvo",
+SHOW_VLASNISTVO = False  # Luka 17. 12. 2026.: za sada skriveno, možda za sastanak
+if SHOW_VLASNISTVO:
+  g.append(card("g-vlasnistvo", "Kako se mijenjalo vlasništvo",
               p(f"Nakon smrti Dragutina Drka 2021. udovica Božena naslijedila je 59,84 %, a troje djece po oko 12 %{r('lider22')}. Do lipnja 2024. kćeri su imale po 42 %, 14 % bilo je na računu u OTP banci, a Vindija je imala 2 % vlastitih dionica{r('forbes24','danica6')}. U rujnu 2024. novi holding Vindija Grupa preuzeo je 97,37 %{r('danica9')}, a u svibnju 2025. dionice preostalih malih dioničara prenesene su na njega uz otpremninu od 5.287,78 € po dionici{r('danica25')}. Sin Nenad Drk svoj je udio prodao za oko 49 M €{r('danica25')}.")
               + stack_rows(own_rows, own_cats)
               + '<p class="note">Za 2022. kćeri su prikazane zajedno (2 × 11,97 %). U lipnju 2024. ostatak do 100 % (jedna dionica Nenada Drka) je zanemariv. Od 3. 6. 2025. Vindija je d.o.o. s jedinim članom Vindija Grupom.</p>'))
@@ -678,7 +680,7 @@ PAGES = [
     ("o-nama", "O Vindiji", '<circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/>', o_nama,
      [("o-pregled", "Vindija ukratko"), ("o-razvoj", "Razvoj kroz godine"), ("o-model", "Poslovni model"), ("o-vlasnici", "Vlasnici"), ("o-ljudi", "Ljudi na čelu")]),
     ("grupa", "Grupa", '<rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-4h12v4"/>', g,
-     [("g-struktura", "Stablo vlasništva"), ("g-vlasnistvo", "Promjene vlasništva"), ("g-velicina", "Veličina društava"), ("g-dobit", "Dobit društava")]),
+     [("g-struktura", "Stablo vlasništva"), ("g-velicina", "Veličina društava"), ("g-dobit", "Dobit društava")]),
     ("djelatnosti", "Djelatnosti", '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>', dj,
      [("d-asortiman", "Asortiman i brendovi"), ("d-mreza", "Tržišta i prodaja"), ("d-proizvodnja", "Otkup i proizvodnja"), ("d-ulaganja", "Ulaganja"), ("d-okolis", "Okoliš i energija")]),
     ("financije", "Financije", '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', fi,
