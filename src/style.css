@@ -442,6 +442,7 @@ tbody tr:last-child td{border-bottom:0}
 .n{font:inherit;color:var(--fg);text-align:center;width:128px;padding:7px 6px;border-radius:10px;border:1.5px solid var(--faint);background:var(--card);cursor:pointer;line-height:1.25}
 .n b{display:block;font-size:12.5px}
 .n span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.n .nf{color:var(--fg);font-variant-numeric:tabular-nums;border-top:1px solid var(--bar);padding-top:3px;margin-top:4px}
 .n:hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--green) 40%,transparent)}
 .n.sel{box-shadow:0 0 0 2.5px var(--fg)}
 .n.own{background:var(--ink-btn);border-color:var(--ink-btn);color:var(--ink-btn-fg);width:220px}
