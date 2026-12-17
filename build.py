@@ -54,6 +54,10 @@ SRC = [
     ("holding", "Vindija Grupa d.o.o.: Bilješke uz financijske izvještaje 2025. (pojedinačno), Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
     ("odluka", "Vindija d.o.o.: Odluka o upotrebi dobiti za 2025., Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
     ("vdd", "Vindija d.o.o.: Godišnje izvješće za 2025. (konsolidirano i pojedinačno), Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
+    ("vdd24", "Vindija d.d.: Godišnje izvješće za 2024. (konsolidirano i pojedinačno), Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
+    ("vdd23", "Vindija d.d.: Godišnje izvješće za 2023. (konsolidirano i pojedinačno), Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
+    ("vdd21", "Vindija d.d.: Godišnji financijski izvještaji za 2021. s izvješćem revizora (Revidicon), u kunama, Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
+    ("vdd22", "Vindija d.d.: Revizorsko izvješće za 2022. s konsolidiranim izvještajima, u kunama (revizor BDO Croatia), Fina RGFI", "https://rgfi.fina.hr/JavnaObjava-web/"),
 ]
 SRC_NUM = {k: i + 1 for i, (k, _, _) in enumerate(SRC)}
 
@@ -581,13 +585,63 @@ fi.append(card("f-formule", "Kako se računaju pokazatelji",
                    ["Dani naplate", "potraživanja od kupaca / prihodi × 365"],
                    ["Udio kapitala", "kapital i rezerve / ukupna pasiva"],
                ], cls="kvt")))
-fi.append(sources_card("financije", {"vdd", "crobiz", "fina", "cw", "danica26", "marx", "odr", "koka", "vindon", "sa", "trg", "pivac", "bloom", "danica25", "lider22", "danica9", "kons", "odluka"}))
+fi.append(sources_card("financije", {"vdd", "crobiz", "fina", "cw", "danica26", "marx", "odr", "koka", "vindon", "sa", "trg", "pivac", "bloom", "danica25", "lider22", "danica9", "kons", "odluka", "vdd21", "vdd22", "vdd23", "vdd24"}))
 
 # konsolidirani blok (kartica, 4 KPI-ja, 2 kartice) odmah iza pregleda Vindije
 _i = next(i for i, x in enumerate(fi) if 'id="f-konsolidirano"' in x)
 _blk = fi[_i:_i + 7]
 del fi[_i:_i + 7]
 fi[1:1] = _blk
+
+# ---- višegodišnji niz konsolidirano (Vindija d.d./d.o.o. s ovisnim društvima, bez holdinga)
+HRK = 7.5345
+NY = [2021, 2022, 2023, 2024, 2025]
+N = {
+    "ukupni":  [(3172464 + 3874) / HRK / 1000, 514.069, 538.606, 555.259, 579.924],
+    "prodaja": [3097195 / HRK / 1000, 499.850, 524.518, 528.925, 562.234],
+    "osoblje": [406781 / HRK / 1000, 60.902, 64.863, 74.051, 86.457],
+    "ebitda":  [(36322 + 124906) / HRK / 1000, 35.080, 64.600, 73.9, 68.7],
+    "dpp":     [13424 / HRK / 1000, 15.755, 44.233, 53.954, 46.541],
+    "dobit":   [12222 / HRK / 1000, 13.494, 36.479, 44.249, 37.714],
+    "aktiva":  [2293423 / HRK / 1000, 2368872 / HRK / 1000, 328.689, 352.978, 373.964],
+    "kapital": [784427 / HRK / 1000, 884612 / HRK / 1000, 148.105, 182.135, 208.232],
+    "neto_dug": [(715364 + 31825 + 34426 + 9723 + 2907 - 179454) / HRK / 1000, (633002 + 103039 + 31099 + 11602 - 226595) / HRK / 1000, 38.297, 27.859, 28.954],
+    "v_prodaja": [2869828 / HRK / 1000, 448.574, 461.882, 470.081, 505.979],
+    "v_dobit": [4623 / HRK / 1000, 2.460, 20.754, 30.019, 18.050],
+}
+NSRC = r("vdd", "vdd24", "vdd23", "vdd22")
+n_cagr = ((N["prodaja"][-1] / N["prodaja"][0]) ** (1 / 4) - 1) * 100
+_row = lambda lab, k, d=1, cls=None: (("__cls", cls, [lab] + [f(v, d) for v in N[k]]) if cls else [lab] + [f(v, d) for v in N[k]])
+niz = card("f-kons-niz", "Grupa konsolidirano 2021.–2025.",
+           p(f"Godišnja izvješća Vindije d.d. (od 2025. d.o.o.) sadrže konsolidirane izvještaje grupe bez holdinga, pa se rezultat grupe može pratiti pet godina{NSRC}. Prihodi od prodaje porasli su s {f(N['prodaja'][0])} na {f(N['prodaja'][-1])} M €, prosječno {pct(n_cagr)} godišnje. Neto dobit porasla je s {f(N['dobit'][0])} M € u 2021. na 44,2 M € u 2024., a u 2025. iznosi 37,7 M € zbog jednokratnih rashoda opisanih gore{NSRC}.",
+             f"Najveći skok bio je u 2023., kada je EBITDA porasla s 35,1 na 64,6 M €, a EBITDA marža sa 6,8 na 12,0 %{r('vdd23')}. Iste godine dobit Vindije kao matice porasla je s 2,5 na 20,8 M €. Kapital grupe se u četiri godine udvostručio, a neto dug pao je s oko {f(N['neto_dug'][0],0)} M € na manje od 30 M €{NSRC}.")
+           + '<div class="fduo"><figure class="chartbox">' + bar_chart([f"{y}." for y in NY], N["prodaja"], "M €", "Prihodi od prodaje grupe, M €", d=0)
+           + '<figcaption class="note">Grupa, prihodi od prodaje, M €</figcaption></figure><figure class="chartbox">'
+           + bar_chart([f"{y}." for y in NY], N["dobit"], "M €", "Neto dobit grupe, M €", d=1)
+           + '<figcaption class="note">Grupa, neto dobit, M €</figcaption></figure></div>'
+           + '<div class="fduo"><figure class="chartbox">' + bar_chart([f"{y}." for y in NY], N["ebitda"], "M €", "EBITDA grupe, M €", d=1, color_cls="bar hosbar")
+           + '<figcaption class="note">Grupa, EBITDA (iskazana), M €</figcaption></figure><figure class="chartbox">'
+           + bar_chart([f"{y}." for y in NY], N["neto_dug"], "M €", "Neto dug grupe, M €", d=1, color_cls="bar hosbar")
+           + '<figcaption class="note">Grupa, neto dug, M €</figcaption></figure></div>'
+           + table(["M €"] + [f"{y}." for y in NY], [
+               _row("Ukupni prihodi", "ukupni"),
+               ("__cls", "sub", ["od toga prihodi od prodaje"] + [f(v) for v in N["prodaja"]]),
+               _row("Troškovi osoblja", "osoblje"),
+               _row("EBITDA (iskazana)", "ebitda", cls="tot"),
+               ["EBITDA marža"] + [pct(e / u * 100) for e, u in zip(N["ebitda"], N["ukupni"])],
+               _row("Dobit prije poreza", "dpp"),
+               _row("Neto dobit", "dobit", cls="tot"),
+               _row("Ukupna imovina (31. 12.)", "aktiva"),
+               _row("Kapital i rezerve", "kapital"),
+               ["Udio kapitala"] + [pct(k / a * 100) for k, a in zip(N["kapital"], N["aktiva"])],
+               ["ROE (na kapital na kraju godine)"] + [pct(d / k * 100) for d, k in zip(N["dobit"], N["kapital"])],
+               _row("Neto dug", "neto_dug"),
+               ("__cls", "sub", ["Vindija kao matica: prihodi od prodaje"] + [f(v) for v in N["v_prodaja"]]),
+               ("__cls", "sub", ["Vindija kao matica: neto dobit"] + [f(v, 2) for v in N["v_dobit"]]),
+           ], cls="num fin")
+           + f'<p class="note">Izvješća za 2021. i 2022. predana su u kunama (Fina prikazuje GFI za 2022. u valuti predaje). Iznosi su preračunati po fiksnom tečaju konverzije 7,53450 HRK/EUR{r("vdd22")}. Za 2021. uzeti su prepravljeni iznosi iz izvješća za 2022. Za 2024. i 2025. uzete su brojke iz izvješća Vindije, koje se malo razlikuju od izvješća Vindija Grupe u tablici gore (holding){r("vdd", "vdd24")}.</p>'
+           + f'<p class="note">Neto dug za 2023.–2025. preuzet je iz izvješća uprave; za 2024. uzet je prepravljeni iznos iz izvješća za 2025. (27,9 M €; izvješće za 2024. navodi 21,6 M €). Za 2021. i 2022. neto dug je izračunat ovdje kao krediti banaka, zajmovi i obveze za najmove umanjeno za novac, pa nije potpuno usporediv{NSRC}. EBITDA za 2021. i 2022. = poslovni prihodi − poslovni rashodi + amortizacija.</p><p class="note">Izvorno izvješće za 2021. iskazivalo je 451,4 M € prihoda od prodaje, 1,41 M € neto dobiti i 111,0 M € kapitala. Izvješće za 2022. prepravilo je usporedne iznose za 2021., pa su u tablici prepravljeni iznosi radi usporedivosti s kasnijim godinama{r("vdd21", "vdd22")}. Za 2020. izvorno izvješće navodi 415,6 M € prihoda od prodaje, 23,7 M € EBITDA, 4,35 M € neto dobiti, 288,4 M € imovine i 110,8 M € kapitala{r("vdd21")}. Te brojke nisu prepravljene pa nisu u nizu.</p>')
+fi.insert(1 + len(_blk), niz)
 
 # ---------------------------------------------------------------- stranica: Zaključci
 
@@ -610,7 +664,7 @@ zk.append(card("r-kontroling", "Teme za kontroling u prehrambenoj industriji",
                ]) + "</div>"))
 zk.append(card("r-nedostaje", "Što još nedostaje",
                '<ol class="miss">' + "".join(f"<li>{x}</li>" for x in [
-                   "Konsolidirana izvješća Vindije d.d. za 2021.–2023. (za 2024. i 2025. dostupno izvješće Vindija Grupe).",
+                   "Konsolidirana izvješća holdinga Vindija Grupe za godine prije 2024. (za Vindiju d.d. niz 2021.–2025. je na stranici Financije).",
                    "Pojedinačni puni GFI Vindije d.o.o.: struktura rashoda i zalihe matice.",
                    "Izvješća srpskih društava iz APR-a (Vindija Lajkovac, Vindija Vet, FSH Unip+).",
                    "ViR 1898 d.o.o. i Vindija Internacional Skopje.",
@@ -628,7 +682,7 @@ PAGES = [
     ("djelatnosti", "Djelatnosti", '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>', dj,
      [("d-asortiman", "Asortiman i brendovi"), ("d-mreza", "Tržišta i prodaja"), ("d-proizvodnja", "Otkup i proizvodnja"), ("d-ulaganja", "Ulaganja"), ("d-okolis", "Okoliš i energija")]),
     ("financije", "Financije", '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', fi,
-     [("f-pregled", "Vindija 2021.–2025."), ("f-konsolidirano", "Grupa konsolidirano"), ("f-kons-troskovi", "Rashodi i prodaja grupe"), ("f-kons-bilanca", "Bilanca i novčani tok grupe"), ("f-rdg", "Prihodi i rashodi"), ("f-bilanca", "Bilanca i likvidnost"), ("f-dupont", "DuPont analiza"), ("f-zaposleni", "Zaposleni i plaće"), ("f-koka", "Koka"), ("f-grupa", "Društva pojedinačno"), ("f-vrijednost", "Vrijednost kompanije"), ("f-pitanja", "Teme za daljnju analizu"), ("f-formule", "Kako se računaju pokazatelji")]),
+     [("f-pregled", "Vindija 2021.–2025."), ("f-konsolidirano", "Grupa konsolidirano"), ("f-kons-troskovi", "Rashodi i prodaja grupe"), ("f-kons-bilanca", "Bilanca i novčani tok grupe"), ("f-kons-niz", "Grupa 2021.–2025."), ("f-rdg", "Prihodi i rashodi"), ("f-bilanca", "Bilanca i likvidnost"), ("f-dupont", "DuPont analiza"), ("f-zaposleni", "Zaposleni i plaće"), ("f-koka", "Koka"), ("f-grupa", "Društva pojedinačno"), ("f-vrijednost", "Vrijednost kompanije"), ("f-pitanja", "Teme za daljnju analizu"), ("f-formule", "Kako se računaju pokazatelji")]),
     ("zakljucci", "Zaključci", '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>', zk,
      [("r-zakljucci", "Glavni nalazi"), ("r-kontroling", "Teme za kontroling"), ("r-nedostaje", "Što još nedostaje")]),
 ]
